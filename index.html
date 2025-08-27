@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday, Pii 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#8b5cf6" />
+    <style>
+      :root {
+        --bg1: #0f1226;
+        --bg2: #1a1446;
+        --acc: #8b5cf6;
+        --acc2: #22d3ee;
+        --card: #111428cc;
+        --text: #eef2ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, "Helvetica Neue", Arial;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 700px at 10% 10%,
+            #1e1b4b 0%,
+            transparent 60%
+          ),
+          radial-gradient(900px 600px at 90% 20%, #0ea5e9 0%, transparent 55%),
+          linear-gradient(160deg, var(--bg1), var(--bg2));
+        overflow-x: hidden;
+      }
+      /* floating blobs */
+      .blob {
+        position: fixed;
+        filter: blur(60px);
+        opacity: 0.35;
+        z-index: 0;
+      }
+      .b1 {
+        width: 40vmax;
+        height: 40vmax;
+        background: #a78bfa;
+        top: -10vmax;
+        left: -10vmax;
+        animation: float 18s ease-in-out infinite alternate;
+      }
+      .b2 {
+        width: 35vmax;
+        height: 35vmax;
+        background: #22d3ee;
+        bottom: -12vmax;
+        right: -8vmax;
+        animation: float2 22s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        to {
+          transform: translate(6vmax, 8vmax) rotate(10deg);
+        }
+      }
+      @keyframes float2 {
+        to {
+          transform: translate(-6vmax, -5vmax) rotate(-12deg);
+        }
+      }
+
+      .wrap {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(880px, 92vw);
+        background: linear-gradient(180deg, #111428c7, #0b0e1bcc);
+        border: 1px solid #2a2f4a;
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(1px);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        border-radius: 26px;
+        padding: 2px;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.55),
+          rgba(34, 211, 238, 0.35)
+        );
+        -webkit-mask: linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .inner {
+        padding: 28px 28px 22px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(139, 92, 246, 0.15);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+      }
+      .badge .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, var(--acc), var(--acc2));
+        box-shadow: 0 0 12px var(--acc);
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 46px);
+        line-height: 1.1;
+        margin: 18px 0 10px;
+        font-weight: 800;
+      }
+      p.lead {
+        font-size: clamp(15px, 2.2vw, 18px);
+        opacity: 0.85;
+        margin: 0 0 8px;
+      }
+      .msg {
+        margin-top: 18px;
+        font-size: clamp(16px, 2.4vw, 20px);
+        line-height: 1.75;
+      }
+      .msg p {
+        margin: 0 0 14px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid #2b2f49;
+        background: #14182e;
+        color: var(--text);
+        cursor: pointer;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-weight: 600;
+        transition: 0.2s transform, 0.2s background, 0.2s border;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: #4750a3;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+        border-color: #7c6cf1;
+        color: #0b1025;
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+
+      footer {
+        opacity: 0.6;
+        text-align: center;
+        padding: 8px 14px 18px;
+        font-size: 12px;
+      }
+
+      /* confetti on load */
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .confetti i {
+        position: absolute;
+        width: 10px;
+        height: 16px;
+        top: -10vh;
+        opacity: 0;
+        animation: fall 2.2s ease-out forwards;
+      }
+      .confetti i:nth-child(3n) {
+        width: 8px;
+      }
+      .confetti i:nth-child(3n + 1) {
+        height: 12px;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0);
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(120vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      .falling {
+      position: absolute;
+      top: -200px; /* mulai di luar layar */
+      width: 100px;
+      animation: fall 6s linear infinite;
+    }
+
+    /* Efek turun */
+    @keyframes fall {
+      0% {
+        transform: translateY(-150px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh); /* jatuh sampai bawah */
+        opacity: 0.7;
+      }
+    }
+
+    /* Delay untuk masing-masing foto */
+    .img1 {
+      left: 5%;
+      animation-delay: 0s;
+    }
+    .img2 {
+      left: 10%;
+      animation-delay: 2s;
+    }
+    .img3 {
+      left: 20%;
+      animation-delay: 1s;
+    }
+    .img4 {
+      left: 30%;
+      animation-delay: 3s;
+    }
+    .img5 {
+      left: 40%;
+      animation-delay: 4s;
+    }
+    .img6 {
+      left: 60%;
+      animation-delay: 7s;
+    }
+    .img7 {
+      left: 70%;
+      animation-delay: 5s;
+    }
+    .img8 {
+      left: 80%;
+      animation-delay: 8s;
+    }
+    .img9 {
+      left: 90%;
+      animation-delay: 9s;
+    }
+    </style>
+  </head>
+  <body>
+    <img src="2.jpg" class="falling img1">
+  <img src="3.jpg" class="falling img2">
+  <img src="4.jpg" class="falling img3">
+  <img src="5.jpg" class="falling img4">
+  <img src="6.jpg" class="falling img5">
+  <img src="7.jpg" class="falling img6">
+  <img src="8.jpg" class="falling img7">
+  <img src="9.jpg" class="falling img8">
+  <img src="10.jpg" class="falling img9">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+
+    <div class="wrap">
+      <article class="card" role="main" aria-labelledby="title">
+        <center>
+          <div class="inner">
+            <span class="badge" aria-label="Ucapan ulang tahun">
+              <span class="dot" aria-hidden="true"></span>
+              Teruntuk Dirimu Yang tepat 28 Agustus 2025 Berumur 1 tahun lebih 240 bulan
+            </span>
+            <h1 id="title">Happy Birthday Piiii😁</h1>
+            <p class="lead">( Maulanni Dwi Putri - em )</p>
+
+            <section class="msg" id="msg" aria-live="polite">
+              <p>
+                Selamat ulang tahun ya Piiii 🎂 Akhirnya bisa ngucapin dengan lepas setelah 2 tahun kemarin lu nya masih dipunyain orang MWHEHEHEHE</p>
+                <p>
+                
+                Semoga nambah umur 1 tahun ini isinya
+                hal-hal Baik Bangettttt Aamiin, rezeki lancar Aamiin, dan drama makin tipis Aamiin. Semoga
+                juga makin kuat pundaknya buat ngejalanin hidup yang makin liar ini Aamiin, makin sabar ngadepin
+                segala hal (termasuk sabar ngadepin si oon ituuuu gedeg juga gw lama lama kalo jadi lu) Aamiin. 
+                Semoga semua keinginan lu bisa tercapai satu per satu Aamiin, dan
+                yang belum kesampaian segera dipermudah jalannya segampang si oon jawab "OIYA" Aamiin.
+              </p>
+              <p>Menarik-menarik</p>
+              <p>
+                Pokoknya doa terbaik selalu buat lu, panjang umur, dan bahagiaaaaa selalu hidupnya. 
+                Kalopun ada yang ga bahagia, dikit doang itumah yaelah. 
+                Denger denger takut banget yakk nambah tuwir, gapapa nanti gw nyusul akhir taun. 
+                Masa depan kita gatau gimana jalannya, bakal kaya jalanan kabupaten atau kota. tapi yang pasti,
+                gabakal kaya jalanan tanggul alinda lah pokoknya, dah busuk banget itumah.
+                Semoga juga di umur baru ini, 
+                makin banyak pengalaman baru yang belum kesampean (naik gunung contohnya anjayy). Selalu 
+                dimudahkan juga masalah masalah yang muncul dari keluarga lu. Memang bakal 
+                selalu ada terus terusan kannn, tapi gimana lancarnya dapetin solusi itu yang gw harap lu
+                dan keluarga lu bisa ngadepinnya dengan selancar lancarnya. Terakhir, Semoga Makin
+                banyak orang baik yang hadir di sekitar lu, dan makin banyak
+                alasan buat lu senyum setiap hari cieeelaaaa cihuyyyyyy.
+              </p>
+              <p>
+                Maap yakkk kalo kado dari gw kaya gitu aja heheheheee. gw coba ga mikirin itu sebenrnya, 
+                tapi kepikiran terus nanti lu bakal suka ga yaa 🤔
+              </p>
+              <p>Moga si suka yakkkkkkkkkkkkkkk (Maksa Niiii)</p>
+              <p>
+                Sekali lagi, Habede yakkkkkkkkkkkkkkk
+              </p>
+              <p>Oiya, Kurang kurangin ngomong kontot nya meskipun candu juga si</p>
+            </section>
+
+          </div>
+        </center>
+        <footer>Dari Teman Baikmu Irfan Tri <p> 
+          (Bukan Kodomo dan Tri nya Ga pake Listiani)
+          </p>
+        </footer>
+      </article>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <audio id="bgm" autoplay loop muted>
+      <source src="1.m4a" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const bgm = document.getElementById("bgm");
+        // begitu user klik di mana saja, unmute musik
+        document.body.addEventListener(
+          "click",
+          () => {
+            bgm.muted = false;
+            bgm.play();
+          },
+          { once: true }
+        );
+      });
+    </script>
+    <script>
+      const msgEl = document.getElementById("msg");
+      const copyBtn = document.getElementById("copyBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const confettiEl = document.getElementById("confetti");
+      const toggleConfettiBtn = document.getElementById("toggleConfetti");
+
+      function makeConfetti(burst = 60) {
+        confettiEl.innerHTML = "";
+        const colors = ["#8b5cf6", "#22d3ee", "#f59e0b", "#ef4444", "#10b981"];
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < burst; i++) {
+          const iel = document.createElement("i");
+          const left = Math.random() * 100; // vw
+          const delay = Math.random() * 0.8;
+          const dur = 1.6 + Math.random() * 1.1;
+          const bg = colors[(Math.random() * colors.length) | 0];
+          iel.style.left = left + "vw";
+          iel.style.background = bg;
+          iel.style.animationDuration = dur + "s";
+          iel.style.animationDelay = delay + "s";
+          frag.appendChild(iel);
+        }
+        confettiEl.appendChild(frag);
+        // auto clear
+        setTimeout(() => (confettiEl.innerHTML = ""), 2800);
+      }
+
+      copyBtn.addEventListener("click", async () => {
+        const text = msgEl.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "✅ Disalin";
+          setTimeout(() => (copyBtn.textContent = "📋 Salin Ucapan"), 1800);
+          makeConfetti(80);
+        } catch (err) {
+          alert("Gagal menyalin. Coba pilih teksnya secara manual ya.");
+        }
+      });
+
+      shareBtn.addEventListener("click", async () => {
+        const text = msgEl.innerText.trim();
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "Ucapan Ulang Tahun 🎉", text });
+          } catch (e) {
+            /* user cancelled */
+          }
+        } else {
+          // fallback: copy then hint
+          try {
+            await navigator.clipboard.writeText(text);
+            alert("Teks sudah disalin, tinggal tempel di WhatsApp/IG!");
+          } catch (e) {
+            alert("Bagikan tidak didukung. Salin teks secara manual ya.");
+          }
+        }
+      });
+
+      toggleConfettiBtn.addEventListener("click", () => makeConfetti(100));
+
+      // Celebrate on first load
+      window.addEventListener("load", () =>
+        setTimeout(() => makeConfetti(70), 400)
+      );
+    </script>
+
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <p>Klik lilin nya Biar Aamiin</p>
+    <button id="candleBtn" class="candle">
+      <img src="lilin.png" alt="Lilin" class="candle-img">
+      <span class="flame"></span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .popup {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  .popup-content {
+    background: rgba(26, 20, 70, 0.75);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    max-width: 320px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+  }
+
+  .candle {
+    position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .candle-img {
+    width: 60px; /* sesuaikan ukuran lilin */
+    display: block;
+  }
+  .candle .flame {
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 20%, #fff200, #ff6d00);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.2s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) translateY(-50%) scale(1,1); opacity:1; }
+    50% { transform: translateX(-50%) translateY(-52%) scale(1,1.2); opacity:0.8; }
+    100% { transform: translateX(-50%) translateY(-48%) scale(1,0.9); opacity:0.9; }
+  }
+
+  .candle.extinguished .flame {
+    opacity: 0;
+    animation: none;
+    transition: opacity 1.5s ease-out;
+  }
+</style>
+
+<script>
+  const popup = document.getElementById("popup");
+  const candleBtn = document.getElementById("candleBtn");
+  const bgm = document.getElementById("bgm");
+
+  candleBtn.addEventListener("click", () => {
+    candleBtn.classList.add("extinguished"); // api hilang
+    bgm.muted = false;
+    bgm.play();
+    setTimeout(() => {
+      popup.style.display = "none"; // popup hilang
+    }, 600);
+  });
+</script>
+
+  </body>
+</html>
